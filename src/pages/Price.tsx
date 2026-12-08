@@ -8,17 +8,9 @@ const Price: FC = () => {
       <div className="container mx-auto px-4 py-8 flex flex-col items-center">
         <Title className="text-center">定价计划</Title>
         <div className="mt-12 w-full flex flex-col md:flex-row justify-between space-y-6 md:space-y-0 md:space-x-4">
-          <PriceCard
-            title="月度会员"
-            discountPrice="¥6.9"
-            originalPrice="¥9.9"
-          />
-          <PriceCard title="年度会员" discountPrice="¥38" originalPrice="¥69" />
-          <PriceCard
-            title="终生会员"
-            discountPrice="¥198"
-            originalPrice="¥298"
-          />
+          <PriceCard title="月度会员" discountPrice="¥9.9" />
+          <PriceCard title="年度会员" discountPrice="¥58" />
+          <PriceCard title="终生会员" discountPrice="¥198" />
         </div>
         <Title className="mt-24 text-center">为什么要收费？</Title>
         <div className="mt-4 max-w-2xl">
@@ -34,22 +26,14 @@ const Price: FC = () => {
 interface PriceCardProps {
   title: string;
   discountPrice: string;
-  originalPrice: string;
 }
 
-const PriceCard: FC<PriceCardProps> = ({
-  title,
-  discountPrice,
-  originalPrice,
-}) => (
+const PriceCard: FC<PriceCardProps> = ({ title, discountPrice }) => (
   <div className="flex flex-col items-center justify-center w-full md:w-64 h-48 bg-white rounded-lg shadow-md">
     <p className="text-2xl font-bold">{title}</p>
     <p>
       <span className="text-2xl font-bold text-orange-500">
         {discountPrice}
-      </span>
-      <span className="ml-2 text-lg text-gray-600 line-through">
-        {originalPrice}
       </span>
     </p>
   </div>
